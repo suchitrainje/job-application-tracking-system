@@ -1,8 +1,13 @@
 from celery import Celery
-import os
+from app.core.config import settings
 
 celery_app = Celery(
-    "worker",
-    broker=os.getenv("REDIS_URL"),
-    backend=os.getenv("REDIS_URL")
+    "ats_worker",
+    broker=settings.REDIS_URL,
+    backend=settings.REDIS_URL
+)
+
+# Explicit task import (FIXES KeyError)
+celery_app.conf.imports = (
+    "app.workers.email_tasks",
 )

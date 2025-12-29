@@ -1,8 +1,6 @@
 from fastapi import FastAPI
-from app.api import applications, jobs, auth
+from app.api import applications
 
-app = FastAPI()
+app = FastAPI(title="Job Application Tracking System")
 
 app.include_router(applications.router, prefix="/applications")
-app.include_router(jobs.router, prefix="/jobs")
-app.include_router(auth.router, prefix="/auth")
